@@ -26,7 +26,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-primary-100/80 text-sm leading-relaxed max-w-xs">
-              Menjadi pusat ibadah dan pembinaan umat Islam yang rahmatan lil 'alamin di kawasan Cipari dan sekitarnya.
+              Menjadi pusat ibadah dan pembinaan umat Islam yang rahmatan lil alamin di kawasan Cipari dan sekitarnya.
             </p>
             <div className="flex gap-4 pt-2">
               <a href="#" className="h-10 w-10 rounded-full bg-primary-800 flex items-center justify-center text-white hover:bg-accent-500 transition-colors">
