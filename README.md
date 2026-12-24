@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Masjid Darul Iqomah - Frontend Architecture
 
-## Getting Started
+Proyek ini adalah implementasi *frontend architecture* untuk landing page **Masjid Darul Iqomah** menggunakan Next.js App Router, React 18+, TypeScript, dan Tailwind CSS V4. Kode ini dirancang terstruktur, *scalable*, siap produksi, dan disiapkan untuk integrasi *backend* seperti Golang Fiber + MongoDB.
 
-First, run the development server:
+## Tech Stack
+*   **Framework**: Next.js 16+ (App Router)
+*   **Library**: React 18+
+*   **Language**: TypeScript (Strict Typing)
+*   **Styling**: Tailwind CSS V4 (Utility-First, tanpa Bootstrap/jQuery)
+*   **Icons**: Lucide React
+*   **Utilities**: `clsx`, `tailwind-merge` (untuk konvensi *class merging* dan komponen UI dinamis)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Rendering Strategy & SEO
+*   **SSR First (Server-Side Rendering)**: Semua halaman inti dan fitur diakses menggunakan SSR di `src/app/page.tsx` sebelum *hydration* React Client. Mengizinkan *crawler* Google membaca HTML lengkap secara efisien untuk SEO.
+*   **Single H1 Hierarchy**: Sesuai dengan spesifikasi SEO.
+*   **Client Components (CC)**: Diisolasi khusus untuk komponen yang menggunakan *hooks* (misalnya `useState`, `useEffect`) seperti Navbar interaktif, form donasi, peringatan jam jadwal sholat dinamis, dan modal gambar (*lightbox*).
+
+## Struktur Arsitektur Skalabel (Feature-Based)
+Kode tidak ditulis dalam format komponen klasik melainkan pendekatan *Screaming Architecture/Feature-Driven*:
+```text
+src/
+├── app/                        // App Router (Routing, ssr, metadata)
+├── components/
+│   ├── layout/                 // Elemen permanen UI (Navbar, Footer)
+│   └── ui/                     // Atomic reusable components (Button, Card, dll)
+├── data/                       // Lapisan Mocking Data (simulasi REST API)
+├── features/                   // Konteks Fitur Terisolasi
+│   ├── about/                  // Fitur preview profil sejarah
+│   ├── announcements/          // Komponen banner dan alert pengumuman
+│   ├── articles/               // Daftar artikel dan kartu konten
+│   ├── donations/              // Progres donasi dan aksi transaksi
+│   ├── events/                 // Kajian, tabligh akbar
+│   ├── gallery/                // Album galeri foto
+│   ├── hero/                   // Bagian banner utama (hero section)
+│   └── prayer-times/           // Logika jadwal sholat otomatis
+├── lib/                        // Kelas/Fungsi *Utility* (formatter dates)
+└── types/                      // Seluruh TypeScript DTO Interfaces aplikasi
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Mock API DTO (Data Transfer Objects)
+Skema objek data sudah di-*wiring* ketat di `src/types/index.ts` sebagai simulasi tabel database MongoDB. Mock function-nya tersedia di `src/data/mockApi.ts` yang mensimulasikan komunikasi *async/fetch* ke server backend Golang:
+*   `IPrayerTime` (Jadwal Sholat Harian)
+*   `IEvent` (Kajian & Acara)
+*   `IDonationCampaign` (Progres Penggalangan Dana)
+*   `IArticle` (Berita Teks)
+*   `IGalleryImage` (Foto Dokumentasi)
+*   `IAnnouncement` (Banner/Pengumuman Mendesak)
+*   `IMosqueProfile` (Konfigurasi Profil)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Desain & UI/UX Eksekusi
+*   **Isi Tema warna**: *Emerald Green* (`#065f46`), *Navy Blue* (`#1e3a8a`), dan aksen *Gold* (`#d97706`).
+*   **Tipografi**: Menggunakan perpaduan *Playfair Display* (Serif modern elegan untuk Heading) dan *Inter* (San-serif bersih untuk paragraf/konten data).
+*   **Pola Islami (Islamic Pattern)**: Komponen khusus `PatternOverlay.tsx` merender ilustrasi *geomertric SVG* secara dinamis tanpa merusak struktur dan ukuran gambar (*fully declarative*).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Menjalankan Proyek Secara Lokal
+```bash
+# 1. Pastikan Anda berada di direktori frontend
+cd frontend
 
-## Learn More
+# 2. Instal Dependensi (jika belum)
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# 3. Jalankan server pengembangan
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 4. Melakukan kompilasi ke tahap produksi
+npm run build
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Persiapan Integrasi Backend (Golang Fiber)
+Buka file `src/data/mockApi.ts`. Anda dapat memodifikasi fungsi internal seperti di bawah ini untuk mengambil respon nyata:
 
-## Deploy on Vercel
+```typescript
+// Ganti ini
+export const getEvents = async (): Promise<IEvent[]> => {
+  return [ ... ];
+}
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+// Menjadi ini
+export const getEvents = async (): Promise<IEvent[]> => {
+  const response = await fetch("http://localhost:8080/api/v1/events", { next: { revalidate: 60 } }); // Call your golang endpoint
+  const data = await response.json();
+  return data.data;
+};
+```

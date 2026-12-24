@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  background: #ffffff;
+  transition: background-color 350ms ease, color 350ms ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.dark {
+  background: #0b1512;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html.dark body {
+  background-color: #0b1512;
+  color: #e7eee9;
+}
+
+/* Dark-mode surface/text normalization for public sections (Hero keeps its own palette). */
+.dark main section:not(#top) .bg-white {
+  background-color: #15241f !important;
+}
+
+.dark main section:not(#top) .bg-gray-50,
+.dark main section:not(#top) .bg-gray-100 {
+  background-color: #1a2b25 !important;
+}
+
+.dark main section:not(#top) [class*="bg-gray-50"] {
+  background-color: #1a2b25 !important;
+}
+
+.dark #prayer-times [class*="bg-gray-50"],
+.dark #prayer-times [class*="bg-primary-50"] {
+  background-color: #22352f !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.dark main section:not(#top) .text-gray-900,
+.dark main section:not(#top) .text-gray-800,
+.dark main section:not(#top) h2,
+.dark main section:not(#top) h3,
+.dark main section:not(#top) h4 {
+  color: #edf4ef !important;
+}
+
+.dark main section:not(#top) .text-gray-700,
+.dark main section:not(#top) .text-gray-600 {
+  color: #c8d3cd !important;
+}
+
+.dark main section:not(#top) .text-gray-500,
+.dark main section:not(#top) .text-gray-400 {
+  color: #a9b8b0 !important;
+}
+
+.dark main section:not(#top) .text-primary-900,
+.dark main section:not(#top) .text-primary-800 {
+  color: #dce9e1 !important;
+}
+
+.dark main section:not(#top) .border-gray-100,
+.dark main section:not(#top) .border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.dark main section:not(#top) .shadow-xl,
+.dark main section:not(#top) .shadow-2xl {
+  --tw-shadow-color: rgb(0 0 0 / 0.32) !important;
+}
+
+body,
+main,
+section,
+header,
+footer {
+  transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease;
+}
+
+@theme {
+  /* Colors */
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-500: #10b981;
+  --color-primary-800: #065f46; /* Emerald Green Gelap */
+  --color-primary-900: #064e3b;
+
+  --color-secondary-50: #eff6ff;
+  --color-secondary-500: #3b82f6;
+  --color-secondary-900: #1e3a8a; /* Navy Blue */
+  --color-secondary-950: #172554;
+
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706; /* Gold Accent Subtil */
+
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply font-sans antialiased selection:bg-primary-100 selection:text-primary-900;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
 }
