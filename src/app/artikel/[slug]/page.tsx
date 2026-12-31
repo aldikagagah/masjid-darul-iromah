@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { getArticles } from "@/data/mockApi";
+import { getArticleBySlug } from "@/data/articles";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -12,7 +12,7 @@ interface ArticlePageProps {
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = (await getArticles()).find((item) => item.slug === slug);
+  const article = await getArticleBySlug(slug);
 
   if (!article) return {};
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = (await getArticles()).find((item) => item.slug === slug);
+  const article = await getArticleBySlug(slug);
 
   if (!article) notFound();
 

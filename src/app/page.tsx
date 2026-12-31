@@ -9,17 +9,17 @@ import { ArticlesSection } from "@/features/articles/ArticlesSection";
 import { GalleryGrid } from "@/features/gallery/GalleryGrid";
 import { AnnouncementBanner } from "@/features/announcements/AnnouncementBanner";
 
+export const dynamic = "force-dynamic";
+
 import {
-  getPrayerTimes,
-  getEvents,
-  getKasSummary,
-  getTransactions,
-  getPlannedProjects,
-  getMosqueProfile,
-  getArticles,
-  getGallery,
-  getAnnouncements,
 } from "@/data/mockApi";
+import { getArticles } from "@/data/articles";
+import { getEvents } from "@/data/events";
+import { getMosqueProfile } from "@/data/mosqueProfile";
+import { getAnnouncements } from "@/data/announcements";
+import { getKasSummary, getPlannedProjects, getTransactions } from "@/data/kas";
+import { getGallery } from "@/data/gallery";
+import { getPrayerTimes } from "@/data/prayerTimes";
 
 export default async function Home() {
   // Server-Side Fetching (SSR)

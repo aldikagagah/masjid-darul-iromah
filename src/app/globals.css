@@ -78,6 +78,28 @@ footer {
   transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease;
 }
 
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #047857;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 0.12);
+}
+
 @theme {
   /* Colors */
   --color-primary-50: #ecfdf5;

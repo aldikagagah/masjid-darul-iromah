@@ -84,3 +84,38 @@ export const getEvents = async (): Promise<IEvent[]> => {
   return data.data;
 };
 ```
+
+## Integrasi Backend Artikel
+
+Frontend kini memakai adapter artikel terpusat di `src/data/articles.ts`.
+
+Konfigurasi:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+```
+
+Endpoint artikel yang diwajibkan:
+
+- `GET /articles`
+- response:
+
+```json
+{
+  "data": [
+    {
+      "id": "string",
+      "title": "string",
+      "slug": "string",
+      "excerpt": "string",
+      "content": "string",
+      "author": "string",
+      "category": "string",
+      "publishedAt": "ISO-8601 string",
+      "references": []
+    }
+  ]
+}
+```
+
+Jika URL backend tidak dikonfigurasi, frontend memakai mock artikel agar pengembangan UI tetap berjalan.
