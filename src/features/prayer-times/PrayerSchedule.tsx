@@ -96,13 +96,13 @@ export function PrayerSchedule({ data, className }: PrayerScheduleProps) {
   }, [prayerItems]);
 
   return (
-    <section id="prayer-times" className={cn("relative z-20 scroll-mt-24 bg-white py-12 dark:bg-[#101d19] sm:py-16", className)}>
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-2xl border border-gray-100 bg-white px-4 py-6 shadow-xl shadow-primary-900/10 dark:border-white/10 dark:bg-[#15241f] dark:shadow-black/20 sm:px-6 md:p-8 lg:flex-row lg:gap-14 lg:px-8 lg:py-10">
+    <section id="prayer-times" className={cn("relative z-20 scroll-mt-24 bg-[#f7f8f5] py-12 dark:bg-[#101d19] sm:py-16", className)}>
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-[2rem] border border-primary-800/10 bg-white px-4 py-6 shadow-[0_18px_50px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#15241f] sm:px-6 md:p-8 lg:flex-row lg:gap-14 lg:px-8 lg:py-10">
 
         {/* Left Side: Info & Clock */}
         <div className="flex flex-col md:flex-row items-center lg:items-start gap-6 lg:gap-10 w-full lg:w-1/3 shrink-0">
           <div className="text-center md:text-left space-y-2">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 flex items-center justify-center md:justify-start gap-2">
+            <h2 className="font-serif text-xl md:text-2xl font-bold text-gray-900 flex items-center justify-center md:justify-start gap-2">
                <MapPin size={22} className="text-accent-500" />
                Jadwal Sholat
             </h2>

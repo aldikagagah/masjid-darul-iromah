@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play, Sparkles } from "lucide-react";
 import { PatternOverlay } from "@/components/ui/PatternOverlay";
-import { TypewriterText } from "@/components/ui/TypewriterText";
 import { reflections } from "@/data/reflections";
 
 export function HeroSection() {
@@ -24,14 +23,30 @@ export function HeroSection() {
   const reflection = reflections[activeReflection];
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[#044231] pt-28 pb-8 text-white sm:pb-10 lg:min-h-[720px]">
+    <section
+      id="top"
+      className="relative overflow-hidden bg-[#044231] pt-28 pb-8 text-white sm:pb-10 lg:min-h-[720px]"
+      style={{ borderBottomLeftRadius: "60px", borderBottomRightRadius: "60px" }}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 bg-[url('/images/dummy-mosque-bg.png')] bg-cover bg-center saturate-[0.65]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#032e24]/95 via-[#032e24]/80 to-[#032e24]/45"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#032e24]/90 via-transparent to-[#032e24]/25"
+        aria-hidden="true"
+      />
       <PatternOverlay className="z-0 opacity-[0.07] mix-blend-overlay" />
-      <div className="pointer-events-none absolute right-0 top-0 z-0 h-[500px] w-[500px] rounded-full bg-accent-500/20 blur-[100px]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 z-0 h-[600px] w-[600px] -translate-x-1/4 translate-y-1/4 rounded-full bg-secondary-900/30 blur-[120px]" />
+      <div className="pointer-events-none absolute right-0 top-0 z-0 h-[500px] w-[500px] rounded-full bg-accent-500/15 blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-0 left-0 z-0 h-[600px] w-[600px] -translate-x-1/4 translate-y-1/4 rounded-full bg-secondary-900/20 blur-[120px]" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="space-y-6 pt-4 text-center lg:col-span-7 lg:space-y-8 lg:pt-0 lg:text-left">
+        <div className="grid grid-cols-1 items-center">
+          <div className="space-y-6 pt-4 text-center lg:max-w-[760px] lg:space-y-8 lg:pt-0 lg:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white shadow-lg backdrop-blur-md">
               <Sparkles className="h-4 w-4 text-accent-400" />
               Website Portal Integratif DKM
@@ -39,11 +54,9 @@ export function HeroSection() {
 
             <h1 className="font-serif text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
               Harmoni &amp; Kesejukan Umat di{" "}
-              <TypewriterText
-                text="Masjid Darul Iqomah"
-                className="bg-linear-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent"
-                cursorClassName="text-accent-500"
-              />
+              <span className="bg-linear-to-r from-accent-400 to-accent-600 bg-clip-text text-transparent">
+                Masjid Darul Iqomah
+              </span>
             </h1>
 
             <p className="mx-auto max-w-2xl text-lg font-light leading-relaxed text-primary-50/80 sm:text-xl lg:mx-0">
@@ -76,19 +89,6 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="relative lg:col-span-5">
-            <div className="relative mx-auto aspect-[16/10] w-full max-w-xl sm:aspect-[16/9] lg:aspect-[4/5]">
-              <div className="absolute inset-0 overflow-hidden rounded-4xl border border-white/10 bg-linear-to-br from-primary-700 to-primary-900 shadow-2xl" />
-              <div className="absolute inset-0 rounded-[2rem] bg-[url('/images/dummy-mosque-bg.png')] bg-cover bg-center shadow-2xl ring-1 ring-white/20" />
-              <div className="absolute left-3 top-6 hidden items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-3 shadow-xl backdrop-blur-md sm:flex lg:-left-12 lg:top-10 lg:gap-4 lg:p-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-500 text-xl font-bold text-white">27</div>
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-primary-100">Keutamaan</p>
-                  <p className="font-bold leading-tight text-white">Sholat Berjamaah</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div
