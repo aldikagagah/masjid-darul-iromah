@@ -77,8 +77,12 @@ export function DonationActionCard() {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-600">Pembayaran</p>
               <h3 id="qris-title" className="mt-1 font-serif text-2xl font-bold text-primary-900">QRIS Masjid</h3>
             </div>
-            <div className="mx-auto mt-6 flex aspect-square w-64 items-center justify-center rounded-2xl border border-gray-200 bg-[#f7f8f5]">
-              <QrCode size={210} strokeWidth={1} className="text-gray-900" />
+            <div className="mx-auto mt-6 aspect-square w-64 overflow-hidden rounded-2xl border border-gray-200 bg-white">
+              <img
+                src="/images/qris_masjid.jpg"
+                alt="QRIS Masjid Darul Iqomah"
+                className="h-full w-full object-contain"
+              />
             </div>
             <p className="mt-5 text-center text-sm leading-relaxed text-gray-500">
               Pindai QR melalui aplikasi pembayaran. Pastikan nama penerima Masjid Darul Iqomah.

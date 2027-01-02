@@ -13,9 +13,9 @@ const navLinks = [
   { name: "Jadwal", href: "#prayer-times" },
   { name: "Kajian", href: "#events" },
   { name: "Kas", href: "#kas" },
+  { name: "Galeri", href: "#gallery" },
   { name: "Tentang", href: "#about" },
   { name: "Artikel", href: "#articles" },
-  { name: "Galeri", href: "#gallery" },
 ];
 
 export function Navbar() {
@@ -90,8 +90,8 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="ml-4 hidden items-center gap-5 border-l border-white/20 pl-8 lg:flex">
-            <ul className="flex items-center gap-6">
+          <nav className="ml-4 hidden items-center gap-4 border-l border-white/20 pl-6 lg:flex">
+            <ul className="flex items-center gap-5">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <Link

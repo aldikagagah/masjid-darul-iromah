@@ -17,7 +17,7 @@ export function EventsSection({ events }: EventsSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <SectionHeading
-            title="Kajian & Agenda Menu"
+            title="Kajian & Agenda Masjid"
             subtitle="Tingkatkan kapasitas keilmuan dan keimanan melalui majelis ilmu yang diadakan di Masjid Darul Iqomah."
             alignment="left"
             className="mb-0"

@@ -52,8 +52,11 @@ export function TypewriterText({
   }, [displayText, isDeleting, text, typingDelay, deletingDelay, pauseDelay])
 
   return (
-    <span className={cn('inline-flex items-center whitespace-pre', className)}>
-      <span>{displayText || '\u200B'}</span>
+    <span className="inline-grid grid-cols-[max-content_auto] items-baseline whitespace-pre">
+      <span className="relative min-w-0">
+        <span className="invisible" aria-hidden="true">{text}</span>
+        <span className={cn('absolute inset-0', className)}>{displayText || '\u200B'}</span>
+      </span>
       <span className={cn('animate-[pulse_1s_infinite] font-light text-current', cursorClassName)}>
         |
       </span>

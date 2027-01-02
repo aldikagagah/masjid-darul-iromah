@@ -60,11 +60,11 @@ export default async function Home() {
 
         <KasSection summary={kasSummary} transactions={kasTransactions} projects={kasProjects} />
 
+        <GalleryGrid images={gallery} />
+
         <AboutPreview profile={mosqueProfile} />
 
         <ArticlesSection articles={articles} />
-
-        <GalleryGrid images={gallery} />
       </main>
 
       <Footer />
